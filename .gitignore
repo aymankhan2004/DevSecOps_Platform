@@ -1,0 +1,9 @@
+# Python environment and cache
+backend/venv/
+__pycache__/
+*.pyc
+# Node/React environment and build files
+frontend/node_modules/
+frontend/dist/
+# Security - Never track environment variables
+.env
