@@ -1,9 +1,12 @@
-# Python environment and cache
-backend/venv/
+/node_modules/
+/backend/node_modules/
+/frontend/node_modules/
+/venv/
+/backend/venv/
 __pycache__/
 *.pyc
-# Node/React environment and build files
-frontend/node_modules/
-frontend/dist/
-# Security - Never track environment variables
 .env
+/mongo_data/
+package-lock.json
+backend/package-lock.json
+frontend/package-lock.json

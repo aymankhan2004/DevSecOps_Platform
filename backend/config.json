@@ -1,0 +1,16 @@
+{
+    "_comment_polling": "How many seconds to wait before pushing the next standard log (10 is recommended to prevent API rate limiting).",
+    "polling_interval_seconds": 10,
+    
+    "_comment_anomaly": "Multiplier for the heuristic engine. If current network connections exceed the baseline average by this much, trigger an alert.",
+    "anomaly_multiplier": 3,
+    
+    "_comment_brute_force": "Number of failed logins required within the time window to trigger a brute force profile alert.",
+    "brute_force_threshold": 3,
+    
+    "_comment_time_window": "Time window in seconds to count brute force attempts.",
+    "brute_force_time_window": 60,
+    
+    "_comment_heuristic": "Minimum baseline of connections needed before heuristic anomaly tracking activates.",
+    "heuristic_minimum_baseline": 5
+}

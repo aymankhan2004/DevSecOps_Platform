@@ -1,0 +1,32 @@
+# github actions continuous integration pipeline setup
+name: core testing pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # fetch the code from the repository
+    - uses: actions/checkout@v3
+
+    # install python onto the temporary server
+    - name: set up python environment
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    # download all required packages for the backend
+    - name: install backend dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pytest fastapi uvicorn requests psutil scikit-learn pymongo websockets
+
+    # run the security testing suite
+    - name: execute test suite
+      run: |
+        cd backend
+        pytest test_main.py
