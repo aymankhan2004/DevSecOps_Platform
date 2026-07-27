@@ -1,32 +1,70 @@
-# github actions continuous integration pipeline setup
+# ==============================================================================
+# GITHUB ACTIONS: CONTINUOUS INTEGRATION PIPELINE
+# ==============================================================================
+# This entire file is written in YAML. YAML relies heavily on exact indentation 
+# (spaces) to group things together. 
+
+# 'name' is the title of your automated workflow. 
+# This is what you will see displayed on the GitHub Actions dashboard tab.
 name: core testing pipeline
 
+# 'on' defines the trigger. It tells GitHub exactly WHEN to run this automation.
 on:
+  
+  # 'push' means "trigger this whenever someone uploads code".
   push:
+    
+    # 'branches' restricts the trigger. It tells the pipeline to only run 
+    # if the code is pushed specifically to the "master" branch.
     branches: [ "master" ]
 
+# 'jobs' is the container for all the tasks you want the server to perform.
 jobs:
+  
+  # 'test' is just a custom name we gave to this specific job. 
   test:
+    
+    # 'runs-on' provisions the cloud computer. We are asking GitHub to boot up 
+    # a temporary virtual machine running the newest Ubuntu Linux operating system.
     runs-on: ubuntu-latest
 
+    # 'steps' is your chronological to-do list. The server executes these in order.
     steps:
-    # fetch the code from the repository
+    
+    # STEP 1: FETCH THE CODE ---------------------------------------------------
+    # 'uses' tells GitHub to run a pre-built community script. 
+    # 'actions/checkout@v3' securely copies your private code from your GitHub 
+    # vault and places it onto the temporary Ubuntu server.
     - uses: actions/checkout@v3
 
-    # install python onto the temporary server
+    # STEP 2: INSTALL PYTHON ---------------------------------------------------
+    # '- name' acts as a label so you can easily read the logs later.
     - name: set up python environment
+      
+      # We use another pre-built script to handle the complex Python installation.
       uses: actions/setup-python@v4
+      
+      # 'with' allows us to pass specific settings into the script above.
       with:
+        
+        # We explicitly tell the server to install Python version 3.10.
         python-version: '3.10'
 
-    # download all required packages for the backend
+    # STEP 3: INSTALL DEPENDENCIES ---------------------------------------------
     - name: install backend dependencies
+      
+      # 'run' tells the server to act like a terminal.
+      # The '|' (pipe) symbol means "execute the next few lines as raw commands."
       run: |
         python -m pip install --upgrade pip
         pip install pytest fastapi uvicorn requests psutil scikit-learn pymongo websockets
 
-    # run the security testing suite
+    # STEP 4: RUN SECURITY TESTS 
     - name: execute test suite
+      
+      # Again, '|' starts a block of raw terminal commands.
+      # First, 'cd backend' navigates into your backend directory.
+      # Second, 'pytest' executes your testing script to ensure your code works.
       run: |
         cd backend
         pytest test_main.py
