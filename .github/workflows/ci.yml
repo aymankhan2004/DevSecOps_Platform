@@ -15,7 +15,7 @@ on:
 jobs:
   # 'test' is just a custom name we gave to this specific job. 
   test:
-    # 'runs-on' provisions the cloud computer. We are asking GitHub to boot up 
+    # 'runs-on' provisions the cloud computer we're asking GitHub to boot up 
     # a temporary virtual machine running the newest Ubuntu Linux operating system.
     runs-on: ubuntu-latest
     # new database configuration

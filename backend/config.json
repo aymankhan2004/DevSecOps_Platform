@@ -1,6 +1,6 @@
 {
-    "_comment_polling": "How many seconds to wait before pushing the next standard log (10 is recommended to prevent API rate limiting).",
-    "polling_interval_seconds": 10,
+    "_comment_polling": "How many seconds to wait before pushing the next standard log (3 is recommended to prevent API rate limiting).",
+    "polling_interval_seconds": 3,
     
     "_comment_anomaly": "Multiplier for the heuristic engine. If current network connections exceed the baseline average by this much, trigger an alert.",
     "anomaly_multiplier": 3,

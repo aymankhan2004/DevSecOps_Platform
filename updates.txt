@@ -1,50 +1,27 @@
-Dynamic File Tracker (Currently Active): An input field on the dashboard where users can paste any file location. If anyone alters that file (even adding a space), a critical purple alert immediately fires on the dashboard.
-
-Auto-Blocking Attackers (Active Defense): If an IP address tries to hack the server too many times, the platform won't just log it—it will automatically talk to the computer's firewall and permanently block the attacker without human intervention.
-
-Smart Threat Detection (Heuristics): The system will learn what "normal" network traffic looks like. If traffic suddenly spikes or acts weird, it will flag it as suspicious, even if it's an unknown attack method.
-
 Global Hacker Database Check (Threat Intel): The system will automatically check incoming IP addresses against global lists of known malicious IPs and flag them before they even try to log in.
 
-PDF Security Reports: A simple button to generate and download a professional PDF report summarizing all recent threats, perfect for showing to executives or clients.
+Advanced Incident Response & SOAR Automation
+Custom Playbook Builder: Replace static firewall blocks with JSON-defined automated response playbooks. Chain specific actions based on the threat vector (e.g., if a decoy triggers -> execute Windows firewall isolation + kill active parent process + push critical Discord card).
+Automated PCAP Generation: Configure the Python backend to utilize a native packet sniffer (like `tshark`) to capture a 30-second network packet capture (PCAP) file of an attacker's traffic the moment an anomaly fires, making it instantly downloadable from the React dashboard.
+Interactive Node Graphing: Upgrade the existing EDR forensics modal from a text-based tree into an animated React Flow visual graph, mapping parent-child execution chains and dynamically highlighting malicious injected DLLs.
 
-Windows & Linux Log Reading: Instead of just reading website logs, the platform will hook directly into the core operating system (Windows Event Viewer) to catch people trying to log into the physical server itself.
+Threat Detection & Cloud Security Analytics
+MITRE ATT&CK Interface Heatmap: Map all ingested CEF logs and Sysmon alerts onto a visual matrix grid on the frontend, allowing a cloud security analyst to instantly identify which specific tactical vectors are targeting the architecture.
+Cloud Infrastructure Connectors: Expand the API backend to authenticate and ingest audit logs from AWS CloudTrail or Azure, elevating the platform from a host-based endpoint agent into a comprehensive cloud security tool.
+YARA Signature Engine: Integrate the `yara-python` library into the existing File Integrity Monitor. Instead of just verifying SHA-256 hash modifications, actively scan the modified file's memory buffer for known malware byte signatures.
 
+Expanded Telemetry & Network Architecture
+Deep MySQL Activity Monitoring: Move beyond basic "access denied" error scraping by actively tracking slow query spikes, bulk data exfiltration anomalies, and SQL injection signatures mapping directly to the database architecture.
+Multi-Protocol Decoy Infrastructure: Expand the honeypot module to spin up fake services across multiple ports, such as a decoy MQTT broker (1883) or a fake database instance (3306), to trap lateral movement targeting specific data streams.
 
+Enterprise UI/UX & Governance
+Dynamic Asset Discovery Map: Utilize local ARP caching to generate a force-directed network topology map, visually displaying all active devices communicating on the local architecture in real time.
+Role-Based Access Control (RBAC): Implement a secure authentication portal dividing access levels. Provide full SOAR execution capabilities to administrators while strictly restricting sub-users to passive dashboard monitoring and reporting views.
+Advanced Threat Hunting Syntax: Upgrade the historical log table with a custom search query language (similar to Splunk SPL), allowing analysts to pipe commands and build nested queries for complex forensic investigations.
 
+A. Detection depth (proves cybersecurity depth)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Good, this is exactly the right instinct — most candidates show up with a FIM + log parser and call it a SIEM. You already have detection, response, and storage; what's missing is the stuff that makes an interviewer think "this person understands security *engineering*, not just security *scripts*." Here's a structured set of additions, grouped by what they prove about you, all doable on Windows 11 with Python/VS Code, all real (no simulation), all safe (nothing that touches anyone else's system or exposes yours).
-
-## A. Detection depth (proves cybersecurity depth)
-
-**1. Sysmon Integration (biggest single upgrade you can make)**
+1. Sysmon Integration (biggest single upgrade you can make)
 - What it does: Gives you EDR-grade visibility — process creation with full command lines, parent-child process trees, network connections per-process, DLL loads.
 - How honestly: Install Microsoft Sysinternals Sysmon (a legitimate, signed Microsoft tool, completely safe on your own laptop). Configure it with a public community config (SwiftOnSecurity's sysmon-config is the industry-standard baseline). Your Python backend reads Sysmon events from the Windows Event Log (Event ID 1 = process creation, 3 = network connection, 11 = file creation) via `pywin32`/`win32evtlog`, same technique you already use for 4625.
 - Why it lands: You can demo live: open PowerShell with an encoded command, and your dashboard flags "suspicious process: powershell.exe -enc ..." in real time. This is literally what CrowdStrike/SentinelOne do. Recruiters who know EDR will sit up.

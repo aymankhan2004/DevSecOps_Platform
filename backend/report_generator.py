@@ -157,6 +157,38 @@ def generate_report_package(db_logs, start_date, end_date):
             "checksum_sha256": file_hashes
         }
         zip_file.writestr("manifest.json", json.dumps(manifest_data, indent=4))
-        
     zip_buffer.seek(0)
     return zip_buffer, report_id
+def generate_cef_log(alert_data):
+#Translates a standard internal JSON alert into Common Event Format (CEF).
+    # CEF Header Data
+    cef_version = "0"
+    vendor = "DevSecOpsPlatform"
+    product = "SecurityScanner"
+    version = "1.0"
+    # Extract alert specifics using .get() to avoid KeyErrors if a field is missing
+    signature_id = str(alert_data.get("rule_id", "GENERIC-001"))
+    name = str(alert_data.get("name", "Uncategorized Security Event"))
+    # Map internal severity strings to CEF integer standards (0-10)
+    severity_map = {"low": 3, "medium": 5, "high": 8, "critical": 10}
+    raw_severity = str(alert_data.get("severity", "low")).lower()
+    cef_severity = str(severity_map.get(raw_severity, 1))
+    # CEF Extension Data (Key-Value pairs)
+    timestamp = str(alert_data.get("timestamp", datetime.now().isoformat()))
+    message = str(alert_data.get("details", "No detailed message provided."))
+    # Construct the final CEF string
+    cef_log = f"CEF:{cef_version}|{vendor}|{product}|{version}|{signature_id}|{name}|{cef_severity}|rt={timestamp} msg={message}"
+    return cef_log
+def export_alerts_to_cef(alerts, output_filepath="logs/cef_export.log"):
+    """
+    Takes a list of alert dictionaries, converts them to CEF, &
+    writes them to a file.
+    """
+    import os
+    # Ensure the logs directory exists
+    os.makedirs(os.path.dirname(output_filepath), exist_ok=True)
+    with open(output_filepath, 'w') as log_file:
+        for alert in alerts:
+            log_file.write(generate_cef_log(alert) + "\n")
+            
+    print(f"[*] EXPORT COMPLETE: Successfully wrote {len(alerts)} alerts to {output_filepath} in CEF format.")

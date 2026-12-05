@@ -1,0 +1,4 @@
+# Project Memory & Breakthroughs
+- **Browser Socket Caching (Resolved):** Chrome (QUIC protocol) aggressively caches dead network sockets when the OS firewall drops a connection. Testing SOAR isolation must be done via terminal `ping` or `neverssl.com`.
+- **WebSocket Reconnections (Resolved):** Saving Python files restarts the Uvicorn server, killing frontend WebSockets. React `useEffect` now features an automated 3-second reconnect loop.
+- **Event 4625 Override:** Windows Lock Screen brute-force attempts bypass the standard 10-second polling bucket to push instantaneous critical alerts to UI and Discord.
